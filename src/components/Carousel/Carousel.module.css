@@ -24,6 +24,8 @@
   display: block;
   width: 100%;
   height: auto;
+  max-height: min(80vh, 700px);
+  object-fit: contain;
 }
 
 .stage .placeholder {

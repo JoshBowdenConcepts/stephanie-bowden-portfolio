@@ -43,8 +43,7 @@ export interface ProjectSectionBlock {
   label?: string;
   bullets?: ProjectBullet[];
   metrics?: Metric[];
-  media?: ProjectMedia | ProjectMedia[] | null;
-}
+  media?: ProjectMedia | ProjectMedia[] | null;}
 
 export interface Project {
   slug: string;
@@ -404,9 +403,12 @@ export const projects: Project[] = [
       {
         id: "the-problem",
         title: "The problem",
-        paragraphs: [
-          "Customers wanted more flexibility and insight into their data but data was spread across the product and the dashboard page was bogged down by data heavy reports with a limited set of prebuilt views. This made it challenging for customers to organize their data around their own mental models.",
-          "Beyond a more flexible data experience, customers also needed better ways of understanding their data and insights into how they could improve important metrics.",
+        intro:
+          "Customers wanted more flexibility and insight into their data but the dashboard page was bogged down by dense reports that cluttered the page and limited ways of organizing the dashboard in a way that was most important to them.",
+        bullets: [
+          "Customers struggled to answer their specific questions in a sea of data-heavy reporting surfaces",
+          "Customers wanted more control over what pieces of their data were most important to them in that moment",
+          "Customers struggled to understand the why behind the data, and what to do next to make improvements",
         ],
         media: {
           type: "video",
@@ -416,17 +418,20 @@ export const projects: Project[] = [
         },
       },
       {
-        id: "discovery",
-        title: "The users",
-        intro:
-          "We were getting a lot of requests from customers for more flexibility in creating charts and dashboards. Customers wanted to dig into their specific data questions and have guidance on understanding and taking actions off the data. In the existing dashboard space, users struggled to sift through the many metrics layered behind progressive disclosures, and to organize the data in a way that made sense to them and to the stakeholders they shared it with.",
-        bullets: [
-          "Customers couldn’t tell which metrics mattered or whether a number was good or bad",
-          "Finding the cause of a dip was difficult, and charts couldn’t be compared across areas",
-          "Custom dashboards were limited to about 10 prebuilt widgets, and detailed views showed too much at once",
-          "Teams relied on screenshots, spreadsheets, BI tools, and warehouse exports to analyze data outside the product",
-        ],
+        id: "measuring-success",
+        title: "Measuring success",
         media: null,
+        more: [
+          {
+            heading: "Our goal",
+            bullets: [
+              { text: "Help customers quickly get to specific answers in their data" },
+              { text: "Provide insights into the why behind their data" },
+              { text: "Customers can save their data to a dashboard that they can revisit and share" },
+            ],
+            media: null,
+          },
+        ],
       },
       {
         id: "the-vision",
@@ -439,21 +444,21 @@ export const projects: Project[] = [
           {
             label: "Ask questions of your data in plain language",
             paragraphs: [
-              "Customers build a dashboard by asking a question in plain language instead of setting up reports by hand. Composer, Klaviyo’s AI assistant, turns the question into a chart, and opening it from a dashboard gives it context about what you’re looking at, so follow-up questions pick up where you left off.",
+              "Customers build a dashboard by asking a question in plain language instead of setting up reports by hand.",
             ],
             media: null,
           },
           {
             label: "A canvas that fits how you work",
             paragraphs: [
-              "The dashboard is a flexible canvas that lets you drag, resize and rearrange charts around your own priorities, and the layout holds its shape as the screen changes. It’s one dashboard experience that works alongside existing dashboards rather than splitting into two separate products.",
+              "The dashboard is a flexible canvas that lets you drag, resize and rearrange charts around your own priorities, and the layout holds its shape as the screen changes.",
             ],
             media: null,
           },
           {
             label: "From insight to action",
             paragraphs: [
-              "A dashboard should help you decide what to do next. Each chart can carry a short insight explaining what it shows, dashboards can be shared with the people who need them, and the long-term aim is for Composer to suggest the next step, like starting a campaign when a trend changes.",
+              "Your data doesn’t stop at an answer, it provides deeper insight and suggests ways of making incremental improvements based on the data.",
             ],
             media: {
               type: "video",
@@ -464,8 +469,17 @@ export const projects: Project[] = [
             },
           },
           {
+            heading: "The planning",
             paragraphs: [
-              "I led the planning of the roadmap for this project by working with engineering, product leadership and design leadership to determine incremental milestones for this effort.",
+              "I led the planning of the roadmap for this project by working with engineering, product leadership and design leadership to determine incremental milestones.",
+            ],
+            bullets: [
+              {
+                text: "Met with senior leadership across design, product and engineering to align on strategy and roadmap",
+              },
+              {
+                text: "Held weekly meetings with the team to keep the plan on track and realign based on customer and stakeholder feedback",
+              },
             ],
             media: {
               type: "image",
@@ -479,50 +493,57 @@ export const projects: Project[] = [
         id: "design",
         title: "The design",
         paragraphs: [
-          "The first release focused on turning an answer from Composer into something customers revisit and customize.",
-          "Charts sit on react grid layout where customers can drag, resize and rearrange. Keeping the scope this tight let us get the core flow right before expanding into editing, sharing and fully AI-generated dashboards.",
-        ],
-        media: {
-          type: "video",
-          src: "/images/agentic/agentic-dashboard%20.mov",
-          alt: "Agentic dashboard design walkthrough.",
-          caption:
-            "Claude Design prototype used for conversations and engineering handoff.",
-        },
-      },
-      {
-        id: "my-role",
-        title: "My role",
-        paragraphs: [
-          "I led design from the first concept to launch, working closely with product and engineering to define what the experience should be and what the first release needed.",
+          "We started with opening up our database to Composer, our chat based experience, which unlocked the ability for customers to ask questions of their data that otherwise would have been challenging to extract from the product.",
         ],
         media: null,
         more: [
           {
-            heading: "Setting the vision",
+            heading: "First milestone",
             paragraphs: [
-              "I wrote the product spec for the full dashboard experience, covering the canvas, widgets, sharing and permissions, the dashboard library, and how Composer fits in. I used it to help the team agree on what belonged in the first release and what could wait.",
+              "We then iterated rapidly to improve the chat experience from a block of text, to a structured hierarchy of text to a visual representation of the data.",
             ],
-            media: null,
+            media: [
+              {
+                type: "video",
+                src: "/images/agentic/chat-adding-dash.mov?v=2",
+                alt: "Composer responding to a question with a block of text.",
+                caption:
+                  "We started with a scrappy version that could access our data so customers could ask specific questions.",
+              },
+              {
+                type: "video",
+                src: "/images/agentic/text-and-table.mov?v=2",
+                alt: "Composer responding to a question with text and a table.",
+                caption:
+                  "We quickly iterated on the blocky text with a more formatted version that broke down the data and insights.",
+              },
+              {
+                type: "video",
+                src: "/images/agentic/block-of-text.mov?v=2",
+                alt: "Composer responding to a question with a bar chart that can be added to a dashboard.",
+                caption:
+                  "Once we had a chart configuration built using our design system, we iterated to a version where we could represent the customers’ questions as plain text insights and data visualizations.",
+              },
+            ],
           },
           {
-            heading: "Solving the hard interaction problems",
+            heading: "Second milestone",
             paragraphs: [
-              "I designed the grid and resize behavior, the save model, and how a single global filter works alongside charts with their own settings. I made the case for clearly marking charts that ignore a filter instead of hiding the filter.",
+              "While we were iterating on the chat experience, we started building out the ability to pin and save data visualizations to a new flexible version of the dashboard. Customers now arrange their dashboards to their own mental model by dragging, resizing and rearranging data.",
             ],
-            media: null,
-          },
-          {
-            heading: "Prototyping and validating",
-            paragraphs: [
-              "I built interactive prototypes to test layout behavior early, wrote the customer research guide for exploring how people create, explore, monitor, share and act on their data, and demoed the product to customers.",
-            ],
-            media: null,
+            media: {
+              type: "video",
+              src: "/images/agentic/agentic-dashboard%20.mov",
+              alt: "Agentic dashboard design walkthrough.",
+              caption:
+                "Flexible new dashboard that is not limited by prebuilt widgets, allowing customers to get at specific questions, pin them to a dashboard and customize the dashboard to their mental model.",
+            },
           },
           {
             heading: "Partnering with engineering",
             paragraphs: [
-              "I ran design reviews on the working build and turned them into specific fixes for layout, responsiveness and chart labels. I also set up a routine of quick design check-ins whenever an engineer picked up a frontend task, which kept design and engineering aligned all the way through. I contributed small PR updates to the component library and product.",
+              "I ran weekly QA sessions with a cross-functional group of design, engineers and project managers to rapidly test and iterate on improvements.",
+              "Provided detailed design feedback to ensure a high quality final product.",
             ],
             media: {
               type: "video",
@@ -535,7 +556,8 @@ export const projects: Project[] = [
           {
             heading: "Code contributions",
             paragraphs: [
-              "While working on this project, I made a few contributions to the code including updating our component library components using Cursor and partnering with engineers to make sure the code met our teams standards.",
+              "While working on this project, I made a few contributions to the code including updating our component library components using Cursor and partnering with engineers to make sure the code met our team’s standards.",
+              "This included adding a visual gradient to our area chart components, updating stacked area charts to stacked line charts for time series and supporting animation updates to our legend filtering transitions.",
             ],
             media: [
               {
