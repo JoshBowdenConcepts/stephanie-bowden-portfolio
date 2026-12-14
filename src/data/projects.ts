@@ -52,6 +52,7 @@ export interface Project {
   description: string;
   /** `position` is a CSS object-position; defaults to the top-left. `hero` also shows it in the project hero. */
   thumbnail?: { src: string; alt: string; position?: string; hero?: boolean };
+  heroImage?: { src: string; alt: string };
   /** Shows a badge on the card and replaces the page content with an illustration. */
   comingSoon?: { illustration: "chart" | "workflow" };
   metrics?: Metric[];
@@ -59,13 +60,11 @@ export interface Project {
   sections: ProjectSection[];
 }
 
-const placeholderText = "Section description coming soon.";
-
-const placeholderMetrics: Metric[] = [
-  { value: "XX+", label: "Metric", caption: "Supporting detail" },
-  { value: "XX+", label: "Metric", caption: "Supporting detail" },
-  { value: "XX+", label: "Metric", caption: "Supporting detail" },
-];
+const patientSupportLaunch: MediaFile = {
+  type: "image",
+  src: "/images/patient-support/launch.webp",
+  alt: "Three views of the redesigned case management system alongside the Silver VOCAB award.",
+};
 
 export const projects: Project[] = [
   {
@@ -612,20 +611,133 @@ export const projects: Project[] = [
     slug: "patient-support",
     title: "Patient support",
     subtitle: "Vertex Pharmaceuticals",
-    comingSoon: { illustration: "workflow" },
     description:
-      "To prepare Vertex’s Patient Support team for a new launch, I researched their biggest workflow gaps and redesigned patient onboarding and data updates in their case management system. This halved the time per patient, reduced errors, and earned a company recognition with a Silver VOCAB award.",
+      "Ahead of the Trikafta launch, I worked with Vertex’s Patient Support team to redesign how case managers onboard patients and update their records when they switch medications. The new workflow cut the time per patient in half and reduced data entry errors.",
     thumbnail: {
       src: "/images/ascent/vertex-research.png",
       alt: "Vertex Patient Support team members gathered at a wall of sticky notes during a research workshop.",
       position: "center",
     },
-    metrics: placeholderMetrics,
+    heroImage: patientSupportLaunch,
+    metrics: [
+      {
+        value: "50%",
+        label: "less time",
+        caption: "To onboard patients and update records",
+      },
+      {
+        value: "70%",
+        label: "of patients",
+        caption: "Switched medications in launch week",
+      },
+      {
+        value: "Silver",
+        label: "VOCAB award",
+        caption: "Company-wide recognition at Vertex",
+      },
+    ],
     sections: [
-      { id: "the-problem", title: "The problem", paragraphs: [placeholderText] },
-      { id: "research", title: "Research", paragraphs: [placeholderText] },
-      { id: "design", title: "Design", paragraphs: [placeholderText] },
-      { id: "my-role", title: "My role", paragraphs: [placeholderText] },
+      {
+        id: "the-gps-project",
+        title: "The GPS project",
+        intro:
+          "Vertex’s Patient Support team (GPS) helps patients navigate insurance coverage, coordinate with pharmacies, stay on track with medication and get nutrition support.",
+        details: [
+          { label: "My role", text: "UI/UX designer & Researcher" },
+          {
+            label: "Team",
+            text: "Business analyst, software developer, business systems manager, operations director, case managers and district leaders",
+          },
+        ],
+        media: {
+          type: "image",
+          src: "/images/patient-support/team.webp",
+          alt: "The GPS project team in front of a whiteboard covered with workshop notes.",
+        },
+      },
+      {
+        id: "the-opportunity",
+        title: "The opportunity",
+        intro:
+          "With the launch of Trikafta approaching, GPS expected a surge of newly eligible patients. We needed to find out where case managers were losing the most time and fix those gaps before launch day.",
+        media: null,
+      },
+      {
+        id: "discovery",
+        title: "Discovery",
+        intro:
+          "We brought representatives from across GPS together to map their goals and projects on a shared timeline. Seeing the milestones side by side helped us agree on what needed to happen before launch and where to focus our research.",
+        media: [
+          {
+            type: "image",
+            src: "/images/patient-support/planning.webp",
+            alt: "Workshop participants placing sticky notes along a launch timeline on a whiteboard.",
+            caption: "Mapping launch milestones with the GPS team.",
+          },
+          {
+            type: "image",
+            src: "/images/patient-support/observation.webp",
+            alt: "A case manager working across two monitors with handwritten reminders below the screens.",
+            caption: "Observing how case managers work across multiple screens.",
+          },
+        ],
+        more: [
+          {
+            heading: "Observing case managers at work",
+            paragraphs: [
+              "We sat with case managers at their desks, interviewed them and surveyed the team. In busy cubicles, they took calls on headsets, moved between multiple monitors and kept reminders on sticky notes.",
+              "We learned that onboarding one patient or updating an existing record could take hours.",
+            ],
+            media: null,
+          },
+        ],
+      },
+      {
+        id: "prioritization",
+        title: "Defining priorities",
+        intro:
+          "We invited case managers and stakeholders to an affinity mapping workshop. Each person wrote down challenges and needs on sticky notes, then shared them with the group. Together we grouped the notes into themes and used dot voting to rank the features we would tackle first.",
+        media: {
+          type: "image",
+          src: "/images/patient-support/mapping.webp",
+          alt: "Participants grouping pink and yellow sticky notes on the workshop wall.",
+        },
+      },
+      {
+        id: "design",
+        title: "Design",
+        intro: [
+          "Case managers used an outdated form to onboard new patients. When a patient switched medications, case managers had to transfer the information manually.",
+          "I sketched the two workflows, then developed more detailed wireframes. In working sessions, case managers and stakeholders reviewed each iteration and helped me refine the designs.",
+        ],
+        bullets: [
+          "We tested a prototype for onboarding new patients in the case management system.",
+          "We automated part of the process for updating records when patients switched medications.",
+        ],
+        media: [
+          {
+            type: "image",
+            src: "/images/patient-support/wireframes.webp",
+            alt: "Printed wireframes arranged in rows on a whiteboard with handwritten feedback.",
+            caption: "Reviewing the workflow screen by screen with case managers and stakeholders.",
+          },
+          {
+            type: "image",
+            src: "/images/patient-support/sketches.webp",
+            alt: "Hand-drawn screens with arrows and yellow highlights showing how case managers move between steps.",
+            caption: "Early sketches of the case management workflow.",
+          },
+        ],
+      },
+      {
+        id: "impact",
+        title: "Impact",
+        paragraphs: [
+          "In the first week of the Trikafta launch, 70% of patients were switching medications. Case managers could now handle those changes directly in the app.",
+          "When we followed up with GPS, the team reported that onboarding and record updates took half as long and that case managers made fewer errors transferring patient information. Vertex recognized the team with a Silver VOCAB award.",
+        ],
+        media: patientSupportLaunch,
+      },
     ],
   },
 ];

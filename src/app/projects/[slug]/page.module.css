@@ -104,6 +104,37 @@
   height: auto;
 }
 
+.patientSupport [id="discovery"] .gallery button[aria-haspopup="dialog"] > img {
+  aspect-ratio: 555 / calc(520 * 0.56);
+  object-fit: cover;
+}
+
+.patientSupport [id="discovery"] .gallery img[src$="/planning.webp"] {
+  object-position: center 40%;
+}
+
+.patientSupport [id="the-gps-project"] .media > img {
+  object-fit: cover;
+  aspect-ratio: 768 / calc(460 * 0.7);
+}
+
+.patientSupport [id="prioritization"] .media > img {
+  object-fit: cover;
+  aspect-ratio: 555 / calc(520 * 0.567);
+}
+
+.patientSupport [id="design"] .gallery button[aria-haspopup="dialog"] > img {
+  aspect-ratio: 543 / calc(484 * 0.7);
+  max-height: min(56vh, 490px);
+  object-fit: cover;
+}
+
+.patientSupport [id="design"] .gallery button[aria-haspopup="dialog"] > img[src$="/sketches.webp"] {
+  aspect-ratio: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
 .gallery {
   margin-top: 16px;
 }

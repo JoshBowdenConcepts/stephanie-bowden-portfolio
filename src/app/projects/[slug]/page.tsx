@@ -76,6 +76,7 @@ export default async function ProjectPage({
   const project = getProject(slug);
   if (!project) notFound();
 
+  const heroImage = project.heroImage ?? (project.thumbnail?.hero ? project.thumbnail : undefined);
   const hero = (
     <Hero
       compact
@@ -83,10 +84,10 @@ export default async function ProjectPage({
       subtitle={project.subtitle}
       back={<BackButton href="/" />}
       image={
-        project.thumbnail?.hero
+        heroImage
           ? {
-              src: `${basePath}${project.thumbnail.src}`,
-              alt: project.thumbnail.alt,
+              src: `${basePath}${heroImage.src}`,
+              alt: heroImage.alt,
               layout: "banner",
             }
           : undefined
@@ -106,7 +107,7 @@ export default async function ProjectPage({
   }
 
   return (
-    <main>
+    <main className={slug === "patient-support" ? styles.patientSupport : undefined}>
       {hero}
       <ProjectLayout
         nav={
